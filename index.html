@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Layla Alomr - Something beautiful is in the making.">
+    <title>🌸 Layla Alomr</title>
+    <style>
+        :root { color-scheme: light dark; --bg: #fff; --text: #1a1a1a; --acc: #e91e63; scrollbar-gutter: stable; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #111; --text: #eee; --acc: #f48fb1; } }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); display: grid; place-content: center; min-height: 100vh; margin: 0; text-align: center; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+        main { padding: 2rem; }
+        h1 { font-size: clamp(2.5rem, 12vw, 4rem); margin: 0 0 0.5rem; text-wrap: balance; line-height: 1.1; }
+        p { font-size: clamp(1.1rem, 5vw, 1.5rem); opacity: 0.8; margin: 0; text-wrap: balance; font-weight: 300; }
+        ::selection { background: var(--acc); color: #fff; }
+        @media (prefers-reduced-motion: no-preference) {
+            h1, p { animation: f 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+            p { animation-delay: 0.2s; }
+            @keyframes f { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1><span aria-hidden="true">🌸</span> Layla Alomr</h1>
+        <p>Something beautiful is in the making.</p>
+    </main>
+</body>
+</html>
