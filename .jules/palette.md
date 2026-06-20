@@ -1,0 +1,3 @@
+## 2026-06-20 - Enhancing Visual Hierarchy and Mobile Integration
+**Learning:** Using `color: var(--bg)` for `::selection` ensures high contrast for highlighted text across both light and dark modes, maintaining readability when brand accent colors are used as backgrounds. Staggered entrance animations (using small delay increments like 0.15s) create a more polished, premium feel without overwhelming the user.
+**Action:** Always pair `::selection` background with a dynamic foreground color and use staggered delays for multi-element entrance animations. Include `<meta name="theme-color">` with media queries to provide a seamless transition for mobile browser UI.
