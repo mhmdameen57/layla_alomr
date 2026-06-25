@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Layla Alomr</title>
+<style>
+  body { font-family: system-ui, sans-serif; display: grid; place-content: center; min-height: 100vh; margin: 0; text-align: center; line-height: 1.5; transition: background 0.3s, color 0.3s; }
+  .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.6rem; background: #1a1a1a; color: #fff; border-radius: 2rem; border: none; cursor: pointer; transition: transform 0.2s; font: inherit; font-weight: 500; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 2px solid #d81b60; outline-offset: 4px; }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } .btn { background: #eee; color: #111; } }
+</style></head><body><main>
+  <h1><span aria-hidden="true">🌸</span> Layla Alomr</h1><p>Something beautiful is in the making.</p>
+  <button class="copy-btn btn" aria-live="polite">
+    <span class="btn-text">Copy Email</span> <span aria-hidden="true">📋</span>
+  </button>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.querySelector('.copy-btn');
+  const s = b?.querySelector('.btn-text');
+  let h;
+  const up = (t, l) => { if(s) s.textContent = t; b.setAttribute('aria-label', l); };
+  if (b) {
+    up('Copy Email', 'Copy hello@example.com to clipboard');
+    b.onclick = () => {
+      navigator.clipboard.writeText('hello@example.com').then(() => {
+        up('Copied! ✨', 'Email copied to clipboard');
+        clearTimeout(h);
+        h = setTimeout(() => up('Copy Email', 'Copy hello@example.com to clipboard'), 2000);
+      });
+    };
+  }
+});
+</script></body></html>
