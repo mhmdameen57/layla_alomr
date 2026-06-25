@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3vnUseHtiu1bFBi+wfgoxUTSHpG1e80bxrcmjrXrtOs='; object-src 'none'; style-src-elem 'sha256-nRRH5NOXrg+RM/ZdqJKyZkIlGLaBofGZaD0+SrKzgXw='; style-src-attr 'none'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script';">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+<title>🌸 Layla Alomr</title>
+<script>if (top !== self) { top.location.replace(self.location.href); }
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.querySelector('.copy-btn');
+  const s = b?.querySelector('.btn-text');
+  let h;
+  const up = (t, l) => { if(s) s.textContent = t; b.setAttribute('aria-label', l); };
+  if (b) {
+    up('Copy Email', 'Copy hello@example.com to clipboard');
+    b.addEventListener('click', () => {
+      navigator.clipboard.writeText('hello@example.com').then(() => {
+        up('Copied! ✨', 'Email copied to clipboard');
+        clearTimeout(h);
+        h = setTimeout(() => up('Copy Email', 'Copy hello@example.com to clipboard'), 2000);
+      });
+    });
+  }
+});</script>
+<style>:root { color-scheme: light dark; --bg: #fff; --text: #1a1a1a; --acc: #d81b60; scrollbar-gutter: stable; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111; --text: #eee; --acc: #f48fb1; } }
+body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); display: grid; place-content: center; min-height: 100vh; margin: 0; text-align: center; -webkit-font-smoothing: antialiased; line-height: 1.5; transition: background 0.4s, color 0.4s; }
+main { padding: 2rem; }
+h1 { font-size: clamp(2.5rem, 12vw, 4rem); margin: 0 0 0.5rem; text-wrap: balance; line-height: 1.1; }
+h1 span { display: inline-block; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+h1:hover span { transform: scale(1.2) rotate(15deg); animation-play-state: paused; }
+p { font-size: clamp(1.1rem, 5vw, 1.5rem); opacity: 0.8; margin: 0 0 2rem; text-wrap: balance; font-weight: 300; }
+.btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.8rem; background: var(--text); color: var(--bg); text-decoration: none; border-radius: 2rem; font-weight: 500; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, background 0.3s, color 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(216, 27, 96, 0.2); }
+.btn:active { transform: translateY(-1px) scale(0.98); }
+.btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+.btn span { transition: transform 0.3s; }
+.btn:hover span { transform: translateX(3px) rotate(-10deg); }
+.copy-btn { background: transparent; color: var(--text); border: 2px solid var(--text); margin-top: 1rem; cursor: pointer; }
+.copy-btn:hover { background: var(--text); color: var(--bg); }
+::selection { background: var(--acc); color: var(--bg); }
+@media (prefers-reduced-motion: no-preference) {
+h1, p, .btn { animation: f 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+p { animation-delay: 0.15s; } .btn { animation-delay: 0.3s; }
+h1 span { animation: b 3s ease-in-out infinite alternate; }
+@keyframes f { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes b { from { transform: scale(1); } to { transform: scale(1.08); } }
+}</style>
+</head>
+<body>
+<main>
+  <h1><span aria-hidden="true">🌸</span> Layla Alomr</h1>
+  <p>Something beautiful is in the making.</p>
+  <a href="mailto:hello@example.com" class="btn" aria-label="Send an email to hello@example.com">Say Hello <span aria-hidden="true">✉️</span></a>
+  <br>
+  <button class="btn copy-btn" aria-live="polite"><span class="btn-text">Copy Email</span> <span aria-hidden="true">📋</span></button>
+</main>
+</body>
+</html>
