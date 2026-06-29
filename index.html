@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5uO6hI6sEgeFgP1ufVYNxz7d+eJRjyqvQr9ixGbOADs='; object-src 'none'; style-src-elem 'sha256-93BB/F27aQp7xwz9bLC0z1A5geA8p/4/vafwlyG9lms='; style-src-attr 'none'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script';">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Layla Alomr - Coming Soon">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+<title>🌸 Layla Alomr</title>
+<style>
+  :root { scrollbar-gutter: stable; }
+  ::selection { background: #d81b60; color: #fff; }
+  body { font-family: system-ui, sans-serif; display: grid; place-content: center; min-height: 100vh; margin: 0; text-align: center; line-height: 1.5; transition: background 0.3s, color 0.3s; }
+  .actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.6rem; background: #1a1a1a; color: #fff; border-radius: 2rem; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; font: inherit; font-weight: 500; text-decoration: none; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 2px solid #d81b60; outline-offset: 4px; }
+  .copy-btn { background: transparent; color: #1a1a1a; border: 2px solid #1a1a1a; }
+  .btn-icon { transition: transform 0.3s; display: inline-block; }
+  .btn:hover .btn-icon { transform: scale(1.2) rotate(5deg); }
+  h1 span { display: inline-block; transition: transform 0.3s; }
+  h1:hover span { transform: scale(1.2) rotate(10deg); }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } .btn { background: #eee; color: #111; } .copy-btn { border-color: #eee; color: #eee; } .btn:hover { box-shadow: 0 4px 15px rgba(255,255,255,0.1); } }
+  @media (prefers-reduced-motion: no-preference) { main > * { animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; } h1 { animation-delay: 0.1s; } p { animation-delay: 0.2s; } .actions { animation-delay: 0.3s; } @keyframes reveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } } }
+</style></head><body><main>
+  <h1><span aria-hidden="true">🌸</span> Layla Alomr</h1><p>Something beautiful is in the making.</p>
+  <div class="actions">
+    <a href="mailto:hello@example.com" class="btn" aria-label="Send an email to Layla Alomr"><span class="btn-text">Say Hello</span> <span class="btn-icon" aria-hidden="true">✉️</span></a>
+    <button class="copy-btn btn" aria-live="polite" aria-label="Copy hello@example.com"><span class="btn-text">Copy Email</span> <span class="btn-icon" aria-hidden="true">📋</span></button>
+  </div>
+</main>
+<script>
+if (top !== self) { top.location.replace(self.location.href); }
+document.addEventListener('DOMContentLoaded', () => {
+  const e = 'hello@example.com', b = document.querySelector('.copy-btn'), s = b?.querySelector('.btn-text'), i = b?.querySelector('.btn-icon');
+  let h;
+  const up = (t, l, ic) => { if(s) s.textContent = t; if(b) b.setAttribute('aria-label', l); if(i) i.textContent = ic; };
+  if (b) {
+    b.addEventListener('click', () => {
+      navigator.clipboard.writeText(e).then(() => {
+        up('Copied! ✨', 'Email copied', '✅');
+        clearTimeout(h); h = setTimeout(() => up('Copy Email', 'Copy ' + e, '📋'), 2000);
+      }).catch(() => {
+        up('Error! ❌', 'Failed to copy', '❌');
+        setTimeout(() => up('Copy Email', 'Copy ' + e, '📋'), 2000);
+      });
+    });
+  }
+});
+</script></body></html>
