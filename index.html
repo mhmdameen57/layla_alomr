@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-STeVCDr6e0+YBFS87dn/nT0A6kK1VsdsZmEsxRl/4c0='; style-src 'sha256-eg7Ogv8a0TjDFJ+rjyGGzDlDybpZqfaMwSMNdPWrffQ='; img-src data:; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests;">
+  <title>🌸 Layla Alomr</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: grid; place-content: center; min-height: 100vh; margin: 0; text-align: center; line-height: 1.5; }
+    h1, p { text-wrap: balance; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.8rem 1.6rem; background: #1a1a1a; color: #fff; border-radius: 2rem; border: 2px solid #1a1a1a; cursor: pointer; transition: transform 0.2s; font: inherit; text-decoration: none; user-select: none; min-width: 12rem; }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 2px solid #d81b60; outline-offset: 4px; }
+    .copy-btn { background: transparent; color: #1a1a1a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🌸 Layla Alomr</h1><p>Something beautiful is in the making.</p>
+    <div class="actions">
+      <a href="mailto:hello@laylaalomr.com" class="btn" aria-label="Send an email to Layla Alomr" title="hello@laylaalomr.com">Say Hello ✉️</a>
+      <button class="copy-btn btn" aria-live="polite" aria-label="Copy hello@laylaalomr.com" title="hello@laylaalomr.com"><span class="btn-text">Copy Email</span> <span class="btn-icon">📋</span></button>
+    </div>
+  </main>
+  <script>if(top!==self)top.location.replace(self.location.href);
+    const b = document.querySelector('.copy-btn'), s = b?.querySelector('.btn-text'), i = b?.querySelector('.btn-icon'), e = 'hello@laylaalomr.com';
+    let h;
+    const up = (t, l, ic) => { if (s) s.textContent = t; if (i) i.textContent = ic; if (b) { b.setAttribute('aria-label', l); b.title = l; } };
+    b?.addEventListener('click', () => {
+      navigator.clipboard.writeText(e).then(() => {
+        up('Copied! ✨', 'Email copied', '✅');
+        clearTimeout(h); h = setTimeout(() => up('Copy Email', 'Copy ' + e, '📋'), 2000);
+      }).catch(() => {
+        up('Error! ❌', 'Failed to copy', '📋');
+        clearTimeout(h); h = setTimeout(() => up('Copy Email', 'Copy ' + e, '📋'), 2000);
+      });
+    });
+  </script>
+</body>
+</html>
