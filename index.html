@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Layla Alomr - Something beautiful is in the making.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-elFriW1Br5lGR82BaC8CXwdP4GdxHLEiA9dyJpXdgW4='; style-src 'sha256-p3Eglo4P3cuQW6Tqfp7E8kOjzRTzEpbTA+vSv3S9MbM='; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src-attr 'none'; style-src-attr 'none'; prefetch-src 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests;">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+  <title>🌸 Layla Alomr</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--btn-bg:#1a1a1a;--btn-fg:#fff}
+    @media(prefers-color-scheme:dark){:root{--bg:#121212;--fg:#f5f5f5;--btn-bg:#f5f5f5;--btn-fg:#121212}}
+    @media(prefers-reduced-motion:no-preference){
+      h1,p,.btn{animation:f 0.6s backwards} p{animation-delay:0.1s}
+      .actions .btn:nth-child(1){animation-delay:0.2s}
+      .actions .btn:nth-child(2){animation-delay:0.3s}
+      h1 span{display:inline-block;animation:w 2s ease-in-out infinite;transform-origin:70% 70%}
+    }
+    @keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes w{0%,100%{transform:rotate(0deg)}50%{transform:rotate(15deg)}}
+    body{font-family:system-ui,sans-serif;display:grid;place-content:center;min-height:100vh;margin:0;text-align:center;line-height:1.5;background:var(--bg);color:var(--fg)}
+    h1,p{text-wrap:balance} .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;padding:0.8rem 1.6rem;background:var(--btn-bg);color:var(--btn-fg);border-radius:2rem;border:2px solid var(--btn-bg);cursor:pointer;transition:0.2s;font:inherit;text-decoration:none;user-select:none;min-width:12rem}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px #0002} .btn:active{transform:scale(.98)}
+    .btn:focus-visible{outline:2px solid #d81b60;outline-offset:4px} .copy-btn{background:transparent;color:var(--fg);border-color:currentColor}
+    .btn-icon{transition:transform 0.2s;display:inline-block} .btn:hover .btn-icon{transform:scale(1.2) rotate(12deg)}
+  </style>
+</head>
+<body>
+  <main>
+    <h1 aria-label="Layla Alomr"><span aria-hidden="true">🌸</span> Layla Alomr</h1><p>Something beautiful is in the making.</p>
+    <div class="actions">
+      <a id="m" class="btn"><span class="btn-text">Say Hello</span> <span class="btn-icon">✉️</span></a>
+      <button class="copy-btn btn" aria-live="polite"><span class="btn-text">Copy Email</span> <span class="btn-icon">📋</span></button>
+    </div>
+  </main>
+  <script>if(top!==self)top.location.replace(self.location.href);
+    const e='hello@laylaalomr.com',n='Layla Alomr',b=document.querySelector('.copy-btn'),m=document.getElementById('m'),s=b?.querySelector('.btn-text'),i=b?.querySelector('.btn-icon');
+    let h;const up=(t,l,ic)=>{if(s)s.textContent=t;if(i)i.textContent=ic;if(b){b.setAttribute('aria-label',l);b.title=l}};
+    if(m){m.href='mailto:'+e;m.setAttribute('aria-label','Send an email to '+n);m.title=e}
+    up('Copy Email','Copy '+e,'📋');
+    b?.addEventListener('click',()=>{navigator.clipboard.writeText(e).then(()=>{if(navigator.vibrate)navigator.vibrate(10);up('Copied!','Email copied','✅');clearTimeout(h);h=setTimeout(()=>up('Copy Email','Copy '+e,'📋'),2000)}).catch(()=>{up('Error! ❌','Failed to copy','❌');clearTimeout(h);h=setTimeout(()=>up('Copy Email','Copy '+e,'📋'),2000)})});
+  </script>
+</body>
+</html>
